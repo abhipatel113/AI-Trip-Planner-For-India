@@ -301,7 +301,7 @@ def plan_trip(city: str, days: int, budget: int, style: str, diet_key: str) -> d
         raise RuntimeError("GEMINI_API_KEY is not set.")
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
-        model="gemini 4 hydrogen",
+        model="gemini-4-hydrogen",
         contents=build_prompt(city, days, budget, style, diet_key),
         config=types.GenerateContentConfig(response_mime_type="application/json"),
     )
